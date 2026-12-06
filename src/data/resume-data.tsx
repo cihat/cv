@@ -72,10 +72,14 @@ export const RESUME_DATA = {
             "Worked across the app **builder, data, publish and push notification** features",
             "Took on **frontend and backend** work: new features and production bug fixes",
           ],
-          gallery: [
+          gallery: {
+            kind: "screens",
+            mascot: true,
+            images: [
             { src: "/jotform-apps/ai-app-generator.webp", width: 960, height: 504, alt: "Jotform AI App Generator: build apps with AI in seconds" },
             { src: "/jotform-apps/responsive-app.webp", width: 720, height: 594, alt: "A Jotform app running on desktop" },
-          ],
+            ],
+          },
         },
         {
           title: "Junior Software Engineer",
@@ -119,6 +123,17 @@ export const RESUME_DATA = {
             "Grew downloads **168% quarter over quarter** through store optimization, localization and cross-promotion",
             "**Paying customers in 51 countries** with StoreKit 2 subscriptions; 4.5 average from 135 ratings",
           ],
+          gallery: {
+            kind: "phones",
+            images: [
+              { src: "/independent/ebru.webp", width: 300, height: 652, alt: "Paper marbling app" },
+              { src: "/independent/taskcard.webp", width: 300, height: 652, alt: "Visual timer planner" },
+              { src: "/independent/quellcut.webp", width: 300, height: 652, alt: "Video silence remover" },
+              { src: "/independent/meshk.webp", width: 300, height: 652, alt: "Handwriting tutor" },
+              { src: "/independent/mena.webp", width: 300, height: 652, alt: "Mind map app" },
+              { src: "/independent/mecmua.webp", width: 300, height: 652, alt: "Mandala drawing app" },
+            ],
+          },
         },
       ],
     },
@@ -134,7 +149,11 @@ export const RESUME_DATA = {
           title: "Frontend Developer · freelance",
           start: "March 2022",
           end: "August 2022",
-          points: ["Built React features for Odincity while finishing university"],
+          points: ["Built React features for **Odincity**, a marketplace for booking experts and tutors, while finishing university"],
+          gallery: {
+            kind: "browser",
+            images: [{ src: "/work/odincity.webp", width: 720, height: 450, alt: "Odincity home page, 2022", url: "odincity.com" }],
+          },
         },
       ],
     },
@@ -150,7 +169,14 @@ export const RESUME_DATA = {
           title: "Junior Frontend Developer",
           start: "March 2021",
           end: "October 2021",
-          points: ["Built the CabinPanda platform and a Riot Forge Games promo site with React, Next.js and Gatsby"],
+          points: ["Built the **CabinPanda** data collection platform and the **Riot Forge Games** site with React, Next.js and Gatsby"],
+          gallery: {
+            kind: "browser",
+            images: [
+              { src: "/work/cabinpanda.webp", width: 720, height: 405, alt: "CabinPanda home page, 2021", url: "cabinpanda.com" },
+              { src: "/work/riot-forge.webp", width: 720, height: 450, alt: "Riot Forge Games home page, 2021", url: "riotforgegames.com" },
+            ],
+          },
         },
       ],
     },

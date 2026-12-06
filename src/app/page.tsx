@@ -70,6 +70,66 @@ function Rich({ text }: { text: string }) {
   );
 }
 
+type Shot = { src: string; width: number; height: number; alt: string; url?: string };
+
+function Gallery({ gallery }: { gallery: { kind: string; mascot?: boolean; images: readonly Shot[] } }) {
+  if (gallery.kind === "phones") {
+    return (
+      <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 print:hidden">
+        {gallery.images.map((image) => (
+          <li key={image.src} className="overflow-hidden rounded-[14px] border border-hairline bg-sheet shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (gallery.kind === "browser") {
+    return (
+      <ul className={`mt-4 grid gap-3 print:hidden ${gallery.images.length > 1 ? "sm:grid-cols-2" : "sm:max-w-[60%]"}`}>
+        {gallery.images.map((image) => (
+          <li key={image.src} className="overflow-hidden rounded-xl border border-hairline bg-sheet shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+            <div className="flex items-center gap-1.5 border-b border-hairline px-3 py-2">
+              <span className="size-2 rounded-full bg-[#ec6a5e]" />
+              <span className="size-2 rounded-full bg-[#f4bf4f]" />
+              <span className="size-2 rounded-full bg-[#61c554]" />
+              <span className="ml-2 truncate font-mono text-[11px] text-ink-3">{image.url}</span>
+            </div>
+            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className="aspect-[16/10] h-auto w-full bg-white object-cover object-top" />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <div className={`relative print:hidden ${gallery.mascot ? "mt-12" : "mt-4"}`}>
+      {gallery.mascot ? (
+        <Image
+          src="/jotform-apps/podo.webp"
+          alt="Podo, the Jotform mascot"
+          width={150}
+          height={102}
+          className="pointer-events-none absolute -top-[46px] right-3 z-10 w-[110px] drop-shadow-sm md:-top-[58px] md:w-[136px]"
+        />
+      ) : null}
+      <div className="grid grid-cols-[1.6fr_1fr] gap-3">
+        {gallery.images.map((image) => (
+          <Image
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            className="h-full w-full rounded-xl border border-hairline bg-white object-cover"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function host(url: string) {
   return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 }
@@ -191,29 +251,7 @@ export default function Page() {
                             </li>
                           ))}
                         </ul>
-                        {"gallery" in role ? (
-                          <div className="relative mt-12 print:hidden">
-                            <Image
-                              src="/jotform-apps/podo.webp"
-                              alt="Podo, the Jotform mascot"
-                              width={150}
-                              height={102}
-                              className="pointer-events-none absolute -top-[46px] right-3 z-10 w-[110px] drop-shadow-sm md:-top-[58px] md:w-[136px]"
-                            />
-                            <div className="grid grid-cols-[1.6fr_1fr] gap-3">
-                              {role.gallery.map((image) => (
-                                <Image
-                                  key={image.src}
-                                  src={image.src}
-                                  alt={image.alt}
-                                  width={image.width}
-                                  height={image.height}
-                                  className="h-full w-full rounded-xl border border-hairline bg-white object-cover"
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        ) : null}
+                        {"gallery" in role ? <Gallery gallery={role.gallery} /> : null}
                         {work.company === "Independent" ? (
                           <ul className="mt-3 flex flex-wrap gap-2 print:mt-1.5 print:gap-1">
                             {RESUME_DATA.fields.map((field) => (

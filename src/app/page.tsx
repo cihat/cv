@@ -147,12 +147,15 @@ export default function Page() {
               {RESUME_DATA.name}
             </h1>
             <p className="mt-2 text-lg font-medium leading-7 text-ink print:text-[13px] print:leading-5">{RESUME_DATA.headline}</p>
-            <p className="mt-3 text-[15px] leading-6 text-ink-2 print:mt-1.5 print:text-[11px] print:leading-4">{RESUME_DATA.summary}</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-ink-3 print:mt-2 print:text-[10px]">
-              <MapPinIcon className="size-4 print:size-3" strokeWidth={1.75} />
-              {RESUME_DATA.location}
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-2 print:mt-1.5 print:gap-x-3 print:gap-y-1">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 print:mt-1.5">
+              <JotformStatus lastDay={RESUME_DATA.jotformLastDay} email={RESUME_DATA.contact.email} />
+              <span className="inline-flex items-center gap-1.5 text-sm text-ink-3 print:text-[10px]">
+                <MapPinIcon className="size-4 print:size-3" strokeWidth={1.75} />
+                {RESUME_DATA.location}
+              </span>
+            </div>
+            <p className="mt-4 text-[15px] leading-6 text-ink-2 print:mt-2 print:text-[11px] print:leading-4">{RESUME_DATA.summary}</p>
+            <ul className="mt-5 flex flex-wrap gap-2 print:mt-2 print:gap-x-3 print:gap-y-1">
               <li>
                 <a href={`mailto:${RESUME_DATA.contact.email}`} className="group inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-sheet pl-1 pr-3.5 text-[13px] font-medium text-ink-2 transition-colors hover:border-ink/20 hover:bg-raised hover:text-ink print:h-auto print:gap-1 print:border-0 print:bg-transparent print:p-0 print:text-[10px]">
                   <span className="tone-amber inline-flex size-7 items-center justify-center rounded-full bg-tone text-tone-ink print:size-auto print:bg-transparent">
@@ -163,7 +166,7 @@ export default function Page() {
               </li>
               {RESUME_DATA.contact.social.map((social) => (
                 <li key={social.name}>
-                  <a href={social.url} className="group inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-sheet pl-1 pr-3.5 text-[13px] font-medium text-ink-2 transition-colors hover:border-ink/20 hover:bg-raised hover:text-ink print:h-auto print:gap-1 print:border-0 print:bg-transparent print:p-0 print:text-[10px]">
+                  <a href={social.url} target="_blank" rel="noopener noreferrer" className="group inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-sheet pl-1 pr-3.5 text-[13px] font-medium text-ink-2 transition-colors hover:border-ink/20 hover:bg-raised hover:text-ink print:h-auto print:gap-1 print:border-0 print:bg-transparent print:p-0 print:text-[10px]">
                     <span className={`tone-${social.tone} inline-flex size-7 items-center justify-center rounded-full bg-tone text-tone-ink print:size-auto print:bg-transparent`}>
                       <social.icon className="size-3.5 print:size-3" />
                     </span>
@@ -172,9 +175,6 @@ export default function Page() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 print:hidden">
-              <JotformStatus lastDay={RESUME_DATA.jotformLastDay} />
-            </div>
           </div>
           <Image
             src="/avatar.jpg"
@@ -202,6 +202,20 @@ export default function Page() {
         </dl>
 
         <div className="mt-12 space-y-10 print:mt-5 print:space-y-4">
+          <Row label="What I bring">
+            <ul className="grid gap-3 sm:grid-cols-2 print:grid-cols-4 print:gap-2">
+              {RESUME_DATA.strengths.map((item) => (
+                <li key={item.title} className="flex items-start gap-3 rounded-2xl border border-hairline bg-sheet p-4 print:flex-col print:gap-1 print:rounded-lg print:p-2">
+                  <IconTile icon={item.icon} tone={item.tone} size="sm" />
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold leading-5 text-ink print:text-[10px] print:leading-[13px]">{item.title}</span>
+                    <span className="mt-0.5 block text-[13px] leading-5 text-ink-2 print:text-[8.5px] print:leading-3">{item.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Row>
+
           <Row label="Experience">
             <ol className="space-y-9 print:space-y-3">
               {RESUME_DATA.work.map((work) => (
@@ -223,7 +237,7 @@ export default function Page() {
                         </span>
                       )}
                       {work.link ? (
-                        <a href={work.link} className="transition-colors hover:text-brand">
+                        <a href={work.link} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-brand">
                           {work.company}
                         </a>
                       ) : (
@@ -242,7 +256,7 @@ export default function Page() {
                         <div className="flex flex-wrap items-center justify-between gap-x-4">
                           <p className="flex items-center gap-2 text-[15px] font-semibold leading-6 text-ink print:gap-1.5 print:text-[11px] print:leading-4">
                             {"product" in role ? (
-                              <a href={role.product.href} aria-label={role.product.name} className="shrink-0">
+                              <a href={role.product.href} target="_blank" rel="noopener noreferrer" aria-label={role.product.name} className="shrink-0">
                                 <Image src={role.product.logo} alt="" width={24} height={24} loading="eager" className="size-6 rounded-md print:size-4" />
                               </a>
                             ) : null}
@@ -262,7 +276,7 @@ export default function Page() {
                         </ul>
                         {"gallery" in role ? <Gallery gallery={role.gallery} /> : null}
                         {work.company === "Independent" ? (
-                          <ul className="mt-3 flex flex-wrap gap-2 print:mt-1.5 print:gap-1">
+                          <ul className="mt-5 flex flex-wrap gap-2 print:mt-2 print:gap-1">
                             {RESUME_DATA.fields.map((field) => (
                               <li
                                 key={field.name}
@@ -282,6 +296,17 @@ export default function Page() {
             </ol>
           </Row>
 
+          <Row label="Skills">
+            <dl className="space-y-2 print:space-y-0.5">
+              {Object.entries(RESUME_DATA.skills).map(([group, skills]) => (
+                <div key={group} className="grid gap-1 sm:grid-cols-[128px_1fr] sm:gap-4 print:grid-cols-[96px_1fr] print:gap-3">
+                  <dt className="text-sm font-medium leading-6 text-ink print:text-[10px] print:leading-4">{group}</dt>
+                  <dd className="text-sm leading-6 text-ink-2 print:text-[10px] print:leading-4">{skills.join(" · ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </Row>
+
           <Row label="Open source">
             <dl className="mb-4 flex flex-wrap gap-x-6 gap-y-2 print:mb-2">
               {RESUME_DATA.github.map((item) => (
@@ -299,40 +324,11 @@ export default function Page() {
             <ul className="avoid-break grid gap-x-6 gap-y-2 sm:grid-cols-3 print:grid-cols-3 print:gap-y-1">
               {RESUME_DATA.projects.map((project) => (
                 <li key={project.title}>
-                  <a href={project.href} className="group inline-flex items-center gap-1 text-sm font-semibold leading-6 text-ink print:text-[10.5px] print:leading-4">
+                  <a href={project.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-sm font-semibold leading-6 text-ink print:text-[10.5px] print:leading-4">
                     <span className="group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{project.title}</span>
                     <ArrowUpRightIcon className="size-3.5 text-ink-3 transition-colors group-hover:text-brand print:hidden" strokeWidth={1.75} />
                   </a>
                   <p className="text-[13px] leading-5 text-ink-2 print:text-[9.5px] print:leading-[13px]">{project.description}</p>
-                </li>
-              ))}
-            </ul>
-          </Row>
-
-          <Row label="Skills">
-            <dl className="space-y-2 print:space-y-0.5">
-              {Object.entries(RESUME_DATA.skills).map(([group, skills]) => (
-                <div key={group} className="grid gap-1 sm:grid-cols-[128px_1fr] sm:gap-4 print:grid-cols-[96px_1fr] print:gap-3">
-                  <dt className="text-sm font-medium leading-6 text-ink print:text-[10px] print:leading-4">{group}</dt>
-                  <dd className="text-sm leading-6 text-ink-2 print:text-[10px] print:leading-4">{skills.join(" · ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </Row>
-
-          <Row label="Writing">
-            <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2 print:grid-cols-3 print:gap-y-1.5">
-              {RESUME_DATA.writing.map((item) => (
-                <li key={item.title}>
-                  <a href={item.href} className="group flex items-center gap-3 print:gap-2">
-                    <IconTile icon={item.icon} tone={item.tone} size="sm" />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold leading-5 text-ink transition-colors group-hover:text-brand print:text-[10px] print:leading-[13px]">
-                        {item.title}
-                      </span>
-                      <span className="block text-[13px] leading-5 text-ink-2 print:text-[9px] print:leading-3">{item.detail}</span>
-                    </span>
-                  </a>
                 </li>
               ))}
             </ul>
@@ -350,10 +346,28 @@ export default function Page() {
               </div>
             ))}
           </Row>
+
+          <Row label="Writing">
+            <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2 print:grid-cols-3 print:gap-y-1.5">
+              {RESUME_DATA.writing.map((item) => (
+                <li key={item.title}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 print:gap-2">
+                    <IconTile icon={item.icon} tone={item.tone} size="sm" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold leading-5 text-ink transition-colors group-hover:text-brand print:text-[10px] print:leading-[13px]">
+                        {item.title}
+                      </span>
+                      <span className="block text-[13px] leading-5 text-ink-2 print:text-[9px] print:leading-3">{item.detail}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Row>
         </div>
 
         <footer className="mt-14 border-t border-hairline pt-6 text-[13px] text-ink-3 print:hidden">
-          Updated {RESUME_DATA.updated} · <a href="https://cihat.dev" className="transition-colors hover:text-ink">cihat.dev</a>
+          Updated {RESUME_DATA.updated} · <a href="https://cihat.dev" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">cihat.dev</a>
         </footer>
 
         <PrintButton floating />

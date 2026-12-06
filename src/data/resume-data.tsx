@@ -3,6 +3,9 @@ import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons";
 import { WebsiteIcon } from "@/components/icons/WebsiteIcon";
 import {
   AppWindow,
+  Bot,
+  Layers,
+  Workflow,
   Bluetooth,
   BookOpen,
   Bookmark,
@@ -27,10 +30,10 @@ import {
 
 export const RESUME_DATA = {
   name: "Cihat SALİK",
-  headline: "Software Engineer · Frontend and product",
+  headline: "Frontend Engineer · React, TypeScript, Next.js",
   location: "Istanbul, Turkey",
   summary:
-    "Frontend engineer with 4.5 years at Jotform, the last two on Jotform Apps: the AI Creation Flow, the app builder, data, publishing and push notifications. I also run my own app studio end to end, from product and engineering to growth: 66,000+ downloads in 154 countries.",
+    "Frontend engineer with 4.5 years at Jotform, the last two on Jotform Apps, where I built the AI Creation Flow and worked across the builder, data, publishing and push notifications. I turn designs into fast, responsive interfaces and own features from idea to release. On the side I build and ship my own apps with AI coding agents: 66,000+ downloads in 154 countries.",
   jotformLastDay: "2026-12-11",
   updated: "December 2026",
   avatarUrl: "https://cv.cihat.dev/avatar.jpg",
@@ -46,10 +49,16 @@ export const RESUME_DATA = {
     ],
   },
   highlights: [
-    { icon: Rocket, tone: "amber", value: "66K+", label: "app downloads" },
-    { icon: TrendingUp, tone: "green", value: "+168%", label: "downloads, quarter over quarter" },
+    { icon: Briefcase, tone: "violet", value: "4.5 yrs", label: "frontend at Jotform" },
+    { icon: Rocket, tone: "amber", value: "66K+", label: "downloads of my own apps" },
     { icon: Globe2, tone: "sky", value: "154", label: "countries reached" },
     { icon: Trophy, tone: "rose", value: "#1", label: "App Store category rank" },
+  ],
+  strengths: [
+    { icon: Layers, tone: "violet", title: "Design to production", detail: "Responsive, spec-faithful interfaces with motion that feels right" },
+    { icon: Workflow, tone: "teal", title: "End-to-end ownership", detail: "Frontend and backend, from first idea to release and fixes" },
+    { icon: Bot, tone: "amber", title: "AI-native workflow", detail: "Claude Code and Cursor with spec and review in the loop" },
+    { icon: TrendingUp, tone: "green", title: "Product and growth sense", detail: "Grew my apps 168% quarter over quarter through store optimization" },
   ],
   work: [
     {
@@ -115,11 +124,11 @@ export const RESUME_DATA = {
       end: "Present",
       roles: [
         {
-          title: "Founder · product, engineering and growth",
+          title: "Product Engineer · own iOS and macOS apps",
           start: "June 2025",
           end: "Present",
           points: [
-            "Run the whole business alone: **product, design, engineering, release, pricing and growth**, building with AI coding agents",
+            "Build and run a portfolio of apps alone: **product, design, engineering, release and growth**, with AI coding agents",
             "**66,000+ downloads** in 154 countries, 97% outside Turkey, in up to 34 languages",
             "Took a niche art app to **#1 in its App Store category**, with #1 search ranks in the US and China",
             "Grew downloads **168% quarter over quarter** through store optimization, localization and cross-promotion",
@@ -225,7 +234,7 @@ export const RESUME_DATA = {
   skills: {
     Frontend: ["TypeScript", "React", "Next.js", "Redux", "Vue", "Svelte", "Tailwind CSS", "SCSS", "Highcharts", "Monaco Editor"],
     Backend: ["Node.js", "Express", "GraphQL", "MongoDB"],
-    "AI-assisted": ["Claude Code", "Cursor", "spec-driven development", "agent review loops"],
+    "AI workflow": ["Claude Code", "Cursor", "spec-driven development", "agent review loops"],
     "iOS, AI-assisted": ["Swift", "SwiftUI", "StoreKit 2", "CloudKit", "App Store Connect"],
     Tools: ["Git", "Docker", "Cloudflare Workers", "Rust", "Vim"],
   },

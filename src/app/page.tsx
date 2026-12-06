@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRightIcon, MailIcon, MapPinIcon } from "lucide-react";
+import { ArrowUpRightIcon, MailIcon, MapPinIcon, type LucideIcon } from "lucide-react";
 import { CommandMenu } from "@/components/command-menu";
 import { JotformStatus } from "@/components/jotform-status";
 import { PrintButton } from "@/components/print-button";
@@ -42,6 +42,31 @@ function Row({ label, children, className = "" }: { label: string; children: Rea
       <h2 className="text-[13px] font-medium leading-5 text-ink-3">{label}</h2>
       <div className="min-w-0">{children}</div>
     </section>
+  );
+}
+
+function IconTile({ icon: Icon, size = "md" }: { icon: LucideIcon; size?: "sm" | "md" }) {
+  const box = size === "sm" ? "size-8 rounded-[10px] print:size-6 print:rounded-[7px]" : "size-10 rounded-xl print:size-7 print:rounded-lg";
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center bg-brand-soft text-brand ${box}`}>
+      <Icon className={size === "sm" ? "size-4 print:size-3" : "size-5 print:size-3.5"} strokeWidth={1.75} />
+    </span>
+  );
+}
+
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, index) =>
+        index % 2 ? (
+          <strong key={index} className="font-semibold text-ink">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }
 
@@ -97,7 +122,10 @@ export default function Page() {
           {RESUME_DATA.highlights.map((item) => (
             <div key={item.label} className="bg-sheet p-5 print:p-3">
               <dt className="sr-only">{item.label}</dt>
-              <dd className="font-serif text-[32px] leading-none tabular-nums text-ink print:text-[22px]">{item.value}</dd>
+              <dd className="mb-4 print:mb-2">
+                <IconTile icon={item.icon} size="sm" />
+              </dd>
+              <dd className="font-serif text-[34px] leading-none tabular-nums text-ink print:text-[22px]">{item.value}</dd>
               <dd className="mt-2 text-[13px] leading-5 text-ink-2 print:text-[10px] print:leading-4">{item.label}</dd>
             </div>
           ))}
@@ -109,17 +137,26 @@ export default function Page() {
           </Row>
 
           <Row label="Achievements">
-            <ul className="space-y-5 print:space-y-2">
-              {RESUME_DATA.achievements.map((item) => (
-                <li key={item.title} className="avoid-break grid grid-cols-[72px_1fr] gap-4 print:grid-cols-[56px_1fr] print:gap-3">
-                  <span className="pt-[3px] font-mono text-xs leading-5 tabular-nums text-brand print:text-[9px] print:leading-4">{item.date}</span>
-                  <div>
-                    <p className="text-[15px] font-medium leading-6 text-ink print:text-[12px] print:leading-[17px]">{item.title}</p>
-                    <p className="text-sm leading-6 text-ink-2 print:text-[11px] print:leading-4">{item.detail}</p>
-                  </div>
-                </li>
+            <div className="space-y-8 print:space-y-3">
+              {RESUME_DATA.achievements.map((group) => (
+                <div key={group.group}>
+                  <h3 className="mb-4 text-[13px] font-medium text-ink-3 print:mb-2 print:text-[10px]">{group.group}</h3>
+                  <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 print:grid-cols-2 print:gap-y-2.5">
+                    {group.items.map((item) => (
+                      <li key={item.title} className="avoid-break grid grid-cols-[40px_1fr] gap-4 print:grid-cols-[28px_1fr] print:gap-2.5">
+                        <IconTile icon={item.icon} />
+                        <div>
+                          <p className="text-base font-semibold leading-6 text-ink print:text-[11.5px] print:leading-4">{item.title}</p>
+                          <p className="mt-1 text-sm leading-[22px] text-ink-2 print:mt-0.5 print:text-[10px] print:leading-[14px]">
+                            <Rich text={item.detail} />
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </Row>
 
           <Row label="App studio">
@@ -128,9 +165,12 @@ export default function Page() {
             </p>
             <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 print:grid-cols-2 print:gap-y-2">
               {RESUME_DATA.fields.map((field) => (
-                <div key={field.name} className="avoid-break">
-                  <dt className="text-[15px] font-medium leading-6 text-ink print:text-[11.5px] print:leading-4">{field.name}</dt>
-                  <dd className="text-sm leading-[22px] text-ink-2 print:text-[10.5px] print:leading-[14px]">{field.detail}</dd>
+                <div key={field.name} className="avoid-break grid grid-cols-[32px_1fr] gap-3 print:grid-cols-[24px_1fr] print:gap-2">
+                  <IconTile icon={field.icon} size="sm" />
+                  <div>
+                    <dt className="text-[15px] font-semibold leading-6 text-ink print:text-[11px] print:leading-4">{field.name}</dt>
+                    <dd className="text-sm leading-[22px] text-ink-2 print:text-[10px] print:leading-[14px]">{field.detail}</dd>
+                  </div>
                 </div>
               ))}
             </dl>
@@ -147,9 +187,9 @@ export default function Page() {
               {RESUME_DATA.work.map((work) => (
                 <li key={work.company + work.start} className="avoid-break">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="flex items-center gap-3 text-[17px] font-medium leading-6 text-ink print:text-[13px]">
+                    <h3 className="flex items-center gap-3 text-lg font-semibold leading-6 text-ink print:text-[13px]">
                       {work.logo ? (
-                        <Image src={work.logo} alt="" width={24} height={24} className="size-6 rounded-md border border-hairline object-cover print:size-4" />
+                        <Image src={work.logo} alt="" width={40} height={40} className="size-10 rounded-xl border border-hairline bg-white object-contain p-1 print:size-6 print:rounded-md print:p-0.5" />
                       ) : null}
                       {work.link ? (
                         <a href={work.link} className="transition-colors hover:text-brand">{work.company}</a>
@@ -167,7 +207,7 @@ export default function Page() {
                       <li key={role.title + role.start} className="relative">
                         <span className="absolute -left-[23px] top-[9px] size-[5px] rounded-full bg-ink-3 print:-left-[15px]" />
                         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                          <p className="text-[15px] font-medium leading-6 text-ink print:text-[11.5px] print:leading-4">{role.title}</p>
+                          <p className="text-[15px] font-semibold leading-6 text-ink print:text-[11.5px] print:leading-4">{role.title}</p>
                           <p className="font-mono text-xs tabular-nums text-ink-3 print:text-[9px]">
                             {role.start} – {role.end}
                           </p>
@@ -184,8 +224,11 @@ export default function Page() {
           <Row label="Open source">
             <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 print:mb-2">
               {RESUME_DATA.github.map((item) => (
-                <div key={item.label} className="flex items-baseline gap-2">
+                <div key={item.label} className="flex items-center gap-2">
                   <dt className="sr-only">{item.label}</dt>
+                  <dd>
+                    <IconTile icon={item.icon} size="sm" />
+                  </dd>
                   <dd className="font-serif text-2xl leading-none tabular-nums text-ink print:text-[16px]">{item.value}</dd>
                   <dd className="text-[13px] text-ink-2 print:text-[10px]">{item.label}</dd>
                 </div>
@@ -196,7 +239,7 @@ export default function Page() {
               {RESUME_DATA.projects.map((project) => (
                 <li key={project.title} className="avoid-break">
                   <a href={project.href} className="group inline-flex items-center gap-1 text-[15px] font-medium leading-6 text-ink print:text-[11.5px] print:leading-4">
-                    <span className="group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{project.title}</span>
+                    <span className="font-semibold group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{project.title}</span>
                     <ArrowUpRightIcon className="size-3.5 text-ink-3 transition-colors group-hover:text-brand print:hidden" strokeWidth={1.5} />
                   </a>
                   <p className="text-sm leading-[22px] text-ink-2 print:text-[10.5px] print:leading-[14px]">{project.description}</p>
@@ -207,13 +250,17 @@ export default function Page() {
           </Row>
 
           <Row label="Writing and philosophy">
-            <ul className="space-y-3 print:space-y-1">
+            <p className="mb-6 max-w-[60ch] font-serif text-xl leading-8 text-ink print:mb-3 print:text-[14px] print:leading-5">{RESUME_DATA.writingIntro}</p>
+            <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 print:grid-cols-2 print:gap-y-2">
               {RESUME_DATA.writing.map((item) => (
-                <li key={item.title} className="avoid-break grid gap-1 sm:grid-cols-[120px_1fr] sm:gap-4 print:grid-cols-[100px_1fr]">
-                  <a href={item.href} className="text-[15px] font-medium leading-6 text-ink transition-colors hover:text-brand print:text-[11.5px] print:leading-4">
-                    {item.title}
+                <li key={item.title} className="avoid-break">
+                  <a href={item.href} className="group grid grid-cols-[32px_1fr] gap-3 print:grid-cols-[24px_1fr] print:gap-2">
+                    <IconTile icon={item.icon} size="sm" />
+                    <div>
+                      <p className="text-[15px] font-semibold leading-6 text-ink transition-colors group-hover:text-brand print:text-[11px] print:leading-4">{item.title}</p>
+                      <p className="text-sm leading-[22px] text-ink-2 print:text-[10px] print:leading-[14px]">{item.detail}</p>
+                    </div>
                   </a>
-                  <p className="text-sm leading-6 text-ink-2 print:text-[10.5px] print:leading-4">{item.detail}</p>
                 </li>
               ))}
             </ul>

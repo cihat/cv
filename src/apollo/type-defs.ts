@@ -30,13 +30,19 @@ export class Highlight {
 @ObjectType()
 export class Achievement {
   @Field(() => String)
-  date: string;
-
-  @Field(() => String)
   title: string;
 
   @Field(() => String)
   detail: string;
+}
+
+@ObjectType()
+export class AchievementGroup {
+  @Field(() => String)
+  group: string;
+
+  @Field(() => [Achievement])
+  items: Achievement[];
 }
 
 @ObjectType()
@@ -164,8 +170,8 @@ export class Me {
   @Field(() => [Highlight])
   highlights: Highlight[];
 
-  @Field(() => [Achievement])
-  achievements: Achievement[];
+  @Field(() => [AchievementGroup])
+  achievements: AchievementGroup[];
 
   @Field(() => [Work])
   work: Work[];
@@ -175,6 +181,9 @@ export class Me {
 
   @Field(() => [Highlight])
   github: Highlight[];
+
+  @Field(() => String)
+  writingIntro: string;
 
   @Field(() => [Writing])
   writing: Writing[];

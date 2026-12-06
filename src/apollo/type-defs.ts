@@ -28,24 +28,6 @@ export class Highlight {
 }
 
 @ObjectType()
-export class Achievement {
-  @Field(() => String)
-  title: string;
-
-  @Field(() => String)
-  detail: string;
-}
-
-@ObjectType()
-export class AchievementGroup {
-  @Field(() => String)
-  group: string;
-
-  @Field(() => [Achievement])
-  items: Achievement[];
-}
-
-@ObjectType()
 export class Education {
   @Field(() => String)
   school: string;
@@ -71,8 +53,8 @@ export class Role {
   @Field(() => String)
   end: string;
 
-  @Field(() => String)
-  description: string;
+  @Field(() => [String])
+  points: string[];
 }
 
 @ObjectType()
@@ -100,9 +82,6 @@ export class Work {
 export class AppField {
   @Field(() => String)
   name: string;
-
-  @Field(() => String)
-  detail: string;
 }
 
 @ObjectType()
@@ -121,9 +100,6 @@ export class Writing {
 export class Project {
   @Field(() => String)
   title: string;
-
-  @Field(() => [String])
-  techStack: string[];
 
   @Field(() => String)
   description: string;
@@ -153,9 +129,6 @@ export class Me {
   location: string;
 
   @Field(() => String)
-  about: string;
-
-  @Field(() => String)
   summary: string;
 
   @Field(() => String)
@@ -170,9 +143,6 @@ export class Me {
   @Field(() => [Highlight])
   highlights: Highlight[];
 
-  @Field(() => [AchievementGroup])
-  achievements: AchievementGroup[];
-
   @Field(() => [Work])
   work: Work[];
 
@@ -181,9 +151,6 @@ export class Me {
 
   @Field(() => [Highlight])
   github: Highlight[];
-
-  @Field(() => String)
-  writingIntro: string;
 
   @Field(() => [Writing])
   writing: Writing[];

@@ -19,7 +19,8 @@
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-brand: var(--brand);
-  --color-brand-soft: var(--brand-soft);
+  --color-tone: var(--t-bg);
+  --color-tone-ink: var(--t-fg);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -64,7 +65,6 @@
   --ink-2: #5e554a;
   --ink-3: #7b7266;
   --brand: #b7410e;
-  --brand-soft: #f6e3d6;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -108,7 +108,6 @@
   --ink-2: #aaa398;
   --ink-3: #8a847a;
   --brand: #f0905a;
-  --brand-soft: #3a2a20;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -142,6 +141,20 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.tone-amber { --t-bg: #fbe9d0; --t-fg: #a14f06; }
+.tone-green { --t-bg: #dcf0dc; --t-fg: #2f6b33; }
+.tone-sky { --t-bg: #dbeaf8; --t-fg: #24609a; }
+.tone-rose { --t-bg: #fadfe2; --t-fg: #a8344a; }
+.tone-violet { --t-bg: #e8e2f6; --t-fg: #5b4597; }
+.tone-teal { --t-bg: #d6efec; --t-fg: #1d6b64; }
+
+.dark .tone-amber { --t-bg: #3b2a14; --t-fg: #f2b766; }
+.dark .tone-green { --t-bg: #1d3220; --t-fg: #8fd394; }
+.dark .tone-sky { --t-bg: #182b3e; --t-fg: #8fc0ee; }
+.dark .tone-rose { --t-bg: #3b1d24; --t-fg: #f19aab; }
+.dark .tone-violet { --t-bg: #2a2340; --t-fg: #bcaef0; }
+.dark .tone-teal { --t-bg: #15322f; --t-fg: #84d2c8; }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -154,6 +167,16 @@
 }
 
 @media print {
+  .dark .tone-amber { --t-bg: #fbe9d0; --t-fg: #a14f06; }
+  .dark .tone-green { --t-bg: #dcf0dc; --t-fg: #2f6b33; }
+  .dark .tone-sky { --t-bg: #dbeaf8; --t-fg: #24609a; }
+  .dark .tone-rose { --t-bg: #fadfe2; --t-fg: #a8344a; }
+  .dark .tone-violet { --t-bg: #e8e2f6; --t-fg: #5b4597; }
+  .dark .tone-teal { --t-bg: #d6efec; --t-fg: #1d6b64; }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   @page {
     margin: 14mm 14mm;
   }
@@ -167,7 +190,6 @@
     --ink-2: #4a433a;
     --ink-3: #6b6358;
     --brand: #b7410e;
-  --brand-soft: #f6e3d6;
   }
   a {
     text-decoration: none !important;

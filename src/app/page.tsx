@@ -148,23 +148,30 @@ export default function Page() {
             </h1>
             <p className="mt-2 text-lg font-medium leading-7 text-ink print:text-[13px] print:leading-5">{RESUME_DATA.headline}</p>
             <p className="mt-3 text-[15px] leading-6 text-ink-2 print:mt-1.5 print:text-[11px] print:leading-4">{RESUME_DATA.summary}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-2 print:mt-2.5 print:gap-x-4 print:text-[10px]">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPinIcon className="size-4 text-ink-3 print:size-3" strokeWidth={1.75} />
-                {RESUME_DATA.location}
-              </span>
-              <a href={`mailto:${RESUME_DATA.contact.email}`} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
-                <MailIcon className="size-4 text-ink-3 print:size-3" strokeWidth={1.75} />
-                {RESUME_DATA.contact.email}
-              </a>
-              {RESUME_DATA.contact.social.map((social) => (
-                <a key={social.name} href={social.url} className="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
-                  <social.icon className="size-4 text-ink-3 print:size-3" />
-                  <span className="print:hidden">{social.name}</span>
-                  <span className="hidden print:inline">{host(social.url)}</span>
+            <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-ink-3 print:mt-2 print:text-[10px]">
+              <MapPinIcon className="size-4 print:size-3" strokeWidth={1.75} />
+              {RESUME_DATA.location}
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2 print:mt-1.5 print:gap-x-3 print:gap-y-1">
+              <li>
+                <a href={`mailto:${RESUME_DATA.contact.email}`} className="group inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-sheet pl-1 pr-3.5 text-[13px] font-medium text-ink-2 transition-colors hover:border-ink/20 hover:bg-raised hover:text-ink print:h-auto print:gap-1 print:border-0 print:bg-transparent print:p-0 print:text-[10px]">
+                  <span className="tone-amber inline-flex size-7 items-center justify-center rounded-full bg-tone text-tone-ink print:size-auto print:bg-transparent">
+                    <MailIcon className="size-3.5 print:size-3" strokeWidth={1.75} />
+                  </span>
+                  {RESUME_DATA.contact.email}
                 </a>
+              </li>
+              {RESUME_DATA.contact.social.map((social) => (
+                <li key={social.name}>
+                  <a href={social.url} className="group inline-flex h-9 items-center gap-2 rounded-full border border-hairline bg-sheet pl-1 pr-3.5 text-[13px] font-medium text-ink-2 transition-colors hover:border-ink/20 hover:bg-raised hover:text-ink print:h-auto print:gap-1 print:border-0 print:bg-transparent print:p-0 print:text-[10px]">
+                    <span className={`tone-${social.tone} inline-flex size-7 items-center justify-center rounded-full bg-tone text-tone-ink print:size-auto print:bg-transparent`}>
+                      <social.icon className="size-3.5 print:size-3" />
+                    </span>
+                    {host(social.url)}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
             <div className="mt-4 print:hidden">
               <JotformStatus lastDay={RESUME_DATA.jotformLastDay} />
             </div>

@@ -2,6 +2,7 @@ import { JotformLogo, SayprLogo, UpworkLogo } from "@/images/logos";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons";
 import { WebsiteIcon } from "@/components/icons/WebsiteIcon";
 import {
+  AppWindow,
   Bluetooth,
   BookOpen,
   Bookmark,
@@ -29,7 +30,7 @@ export const RESUME_DATA = {
   headline: "Software Engineer · Frontend and product",
   location: "Istanbul, Turkey",
   summary:
-    "Frontend engineer with 4.5 years at Jotform, the last two on Jotform Apps: the AI Creation Flow, the app builder, data, publishing and push notifications. I also build and ship iOS apps with AI coding agents: 66,000+ downloads in 154 countries.",
+    "Frontend engineer with 4.5 years at Jotform, the last two on Jotform Apps: the AI Creation Flow, the app builder, data, publishing and push notifications. I also run my own app studio end to end, from product and engineering to growth: 66,000+ downloads in 154 countries.",
   jotformLastDay: "2026-12-11",
   updated: "December 2026",
   avatarUrl: "https://cv.cihat.dev/avatar.jpg",
@@ -37,10 +38,11 @@ export const RESUME_DATA = {
   contact: {
     email: "cihatsalik1@gmail.com",
     social: [
-      { name: "GitHub", url: "https://github.com/cihat", icon: GitHubIcon },
-      { name: "Website", url: "https://cihat.dev", icon: WebsiteIcon },
-      { name: "LinkedIn", url: "https://www.linkedin.com/in/cihatsalik/", icon: LinkedInIcon },
-      { name: "X", url: "https://x.com/cet1nbey", icon: XIcon },
+      { name: "GitHub", tone: "violet", url: "https://github.com/cihat", icon: GitHubIcon },
+      { name: "Website", tone: "green", url: "https://cihat.dev", icon: WebsiteIcon },
+      { name: "Apps", tone: "rose", url: "https://apps.cihat.dev", icon: AppWindow },
+      { name: "LinkedIn", tone: "sky", url: "https://www.linkedin.com/in/cihatsalik/", icon: LinkedInIcon },
+      { name: "X", tone: "teal", url: "https://x.com/cet1nbey", icon: XIcon },
     ],
   },
   highlights: [
@@ -113,11 +115,11 @@ export const RESUME_DATA = {
       end: "Present",
       roles: [
         {
-          title: "iOS app developer · AI-assisted",
+          title: "Founder · product, engineering and growth",
           start: "June 2025",
           end: "Present",
           points: [
-            "Ship iOS and macOS apps alone by **directing AI coding agents**; I own product, spec, review, testing and release",
+            "Run the whole business alone: **product, design, engineering, release, pricing and growth**, building with AI coding agents",
             "**66,000+ downloads** in 154 countries, 97% outside Turkey, in up to 34 languages",
             "Took a niche art app to **#1 in its App Store category**, with #1 search ranks in the US and China",
             "Grew downloads **168% quarter over quarter** through store optimization, localization and cross-promotion",

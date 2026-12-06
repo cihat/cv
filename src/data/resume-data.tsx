@@ -4,13 +4,13 @@ import { WebsiteIcon } from "@/components/icons/WebsiteIcon";
 
 export const RESUME_DATA = {
   name: "Cihat SALİK",
-  headline: "Software Engineer · iOS and macOS app developer",
+  headline: "Software Engineer · frontend and Apple platform apps",
   location: "Istanbul, Turkey",
   about:
-    "Software Engineer specialized in frontend development and cross-platform apps. I design, build and ship my own iOS and macOS apps: 34 are live on the App Store, downloaded 58,000+ times in 152 countries.",
+    "Software Engineer specialized in frontend development and cross-platform apps. Since 2025 I also run a one-person app studio built on vibe coding: 34 iOS and macOS apps live on the App Store, 66,000+ downloads in 154 countries.",
   summary:
-    "Four and a half years at Jotform, from frontend intern to Software Engineer, building React products, data visualization and internal developer tools. Since mid-2025 I have also run my own app studio, taking each app from idea to App Store alone: product design, SwiftUI and Metal code, on-device AI, localization into up to 34 languages, App Store optimization and release. Everything I ship runs on the device, with no backend and no accounts.",
-  status: "Last day at Jotform: December 11, 2026",
+    "Four and a half years at Jotform, from frontend intern to Software Engineer, building React products, data visualization and internal developer tools. Alongside it I turned vibe coding into a way of shipping: I decide the product, the scope and the design, write the spec and direct AI coding agents through the Swift, then review, test on device, localize, optimize the store listing and release. That loop produced apps in more than a dozen fields, from education and design to car diagnostics and battery monitoring. Outside code I write about philosophy, keep a reading list and record spoken aphorisms on cihat.dev.",
+  jotformLastDay: "2026-12-11",
   updated: "December 2026",
   avatarUrl: "https://cv.cihat.dev/avatar.jpg",
   personalWebsiteUrl: "https://cihat.dev",
@@ -25,103 +25,50 @@ export const RESUME_DATA = {
   },
   highlights: [
     { value: "34", label: "apps live on the App Store" },
-    { value: "58K+", label: "downloads since June 2025" },
-    { value: "152", label: "countries with downloads" },
-    { value: "#1", label: "Ebru in its App Store category" },
+    { value: "66K+", label: "downloads since June 2025" },
+    { value: "154", label: "countries with downloads" },
+    { value: "4.5", label: "average from 135 App Store ratings" },
   ],
   achievements: [
     {
-      title: "Ebru reached #1 in its App Store category",
-      detail:
-        "A water and paper marbling studio running on a custom Metal fluid engine. It also ranks #1 in US App Store search for “ebru” and “paper marbling”.",
+      date: "2026",
+      title: "#1 in an App Store category",
+      detail: "A paper marbling art app reached #1 in its category on the App Store, and ranks #1 in US search for its craft.",
     },
     {
-      title: "34 apps shipped to the App Store in 18 months, solo",
+      date: "Aug 2026",
+      title: "10,900 downloads in a single month",
       detail:
-        "58,000+ downloads in 152 countries across education, productivity, design, music and utilities, most of them localized into 33 or more languages.",
+        "A video silence-removal tool took off in Taiwan, China and the US: 6,800 downloads from Taiwan alone that month, 12,000+ in total, #1 in China search for “remove silence”.",
     },
     {
-      title: "TaskCard passed 23,000 downloads",
-      detail: "A visual timer planner with drag-and-drop time blocks, iCloud sync and widgets, with its largest audience in Germany.",
+      date: "Jun 2026",
+      title: "6,500 downloads in a month for a handwriting tutor",
+      detail: "Shipped in 34 languages, with demand from China, the US and Taiwan at once. It now holds 48 ratings from 15 countries, averaging 4.5.",
     },
     {
-      title: "QuellCut and Meşk found their audiences abroad",
-      detail:
-        "QuellCut, a silence remover for video, passed 12,000 downloads and ranks #1 in China for “remove silence”. Meşk, a handwriting and stroke-order tutor, passed 9,500 downloads with a 4.2 rating, in 34 languages.",
+      date: "Apr 2026",
+      title: "3,000 downloads in a month from one country",
+      detail: "A visual day planner found its audience in Germany and has passed 23,000 downloads.",
     },
     {
-      title: "From intern to Software Engineer at Jotform",
-      detail:
-        "Four roles in four and a half years: an internal monorepo GUI as an intern, customer-facing bug fixing, a data visualization product, then features across Jotform’s product line.",
+      date: "2025–26",
+      title: "34 apps shipped in 18 months, as one person",
+      detail: "66,000+ downloads in 154 countries, a 4.5 average rating, most apps localized into 33 or more languages.",
     },
   ],
-  appsIntro:
-    "Selected apps. Each one is designed, built, localized and marketed by me, with Apple’s on-device frameworks: Foundation Models, Speech, Vision, Metal, CloudKit, WidgetKit and App Intents. The full list is at",
-  apps: [
-    {
-      title: "Ebru",
-      category: "Graphics & Design",
-      description: "Water and paper marbling on a real-time Metal fluid simulation",
-      note: "#1 in its App Store category",
-      icon: "/apps/ebru.png",
-      href: "https://apps.apple.com/app/id6758916412",
-    },
-    {
-      title: "TaskCard",
-      category: "Productivity",
-      description: "Visual timer planner: drag tasks into time blocks, see the day as a card",
-      note: "23,000+ downloads",
-      icon: "/apps/taskcard.png",
-      href: "https://apps.apple.com/app/id6747799762",
-    },
-    {
-      title: "QuellCut",
-      category: "Photo & Video",
-      description: "Removes silences from video and audio with on-device speech detection",
-      note: "12,000+ downloads · 4.5 rating",
-      icon: "/apps/quellcut.png",
-      href: "https://apps.apple.com/app/id6770347853",
-    },
-    {
-      title: "Meşk",
-      category: "Education",
-      description: "Handwriting and stroke-order practice with Apple Pencil, in 34 languages",
-      note: "9,500+ downloads · 4.2 rating",
-      icon: "/apps/meshk.png",
-      href: "https://apps.apple.com/app/id6769176875",
-    },
-    {
-      title: "Mena",
-      category: "Productivity",
-      description: "Mind maps and concept maps with on-device AI and iCloud sync",
-      note: "",
-      icon: "/apps/mena.png",
-      href: "https://apps.apple.com/app/id6801832470",
-    },
-    {
-      title: "Mecmua",
-      category: "Graphics & Design",
-      description: "Mandala and kaleidoscope drawing rendered in Metal",
-      note: "",
-      icon: "/apps/mecmua.png",
-      href: "https://apps.apple.com/app/id6813692651",
-    },
-    {
-      title: "StarType",
-      category: "Utilities",
-      description: "Turns your own handwriting into a font and a keyboard",
-      note: "",
-      icon: "/apps/startype.png",
-      href: "https://apps.apple.com/app/id6747320692",
-    },
-    {
-      title: "FrameKit",
-      category: "Mac",
-      description: "Localized App Store screenshots from raw captures, for developers",
-      note: "",
-      icon: "/apps/framekit.png",
-      href: "https://apps.apple.com/app/id6747322874",
-    },
+  fieldsIntro:
+    "Every app is vibe coded. I own the idea, the product scope, the interface direction, the review and the release; AI agents write most of the Swift. The apps cover these fields:",
+  fields: [
+    { name: "Education", detail: "handwriting and stroke order, vocabulary, speed reading, flashcards" },
+    { name: "Art and design", detail: "paper marbling, mandalas, light box tracing, knitting patterns, handwriting fonts" },
+    { name: "Productivity", detail: "day planning, mind maps, teleprompter, screen-time focus, shift calendars" },
+    { name: "Audio and music", detail: "piano tuning, singing voice synthesis, spatial audio, sheet music scanning, read-aloud" },
+    { name: "Video and photo", detail: "silence removal, compression, screen recording, camera remote" },
+    { name: "Business and finance", detail: "invoices and estimates, mileage logs, construction snag lists" },
+    { name: "Hardware over Bluetooth", detail: "OBD2 car diagnostics, LiFePO4 battery monitoring, label printers" },
+    { name: "Home and health", detail: "sleep-talk recording, wake-up alarms, bedside clock, home library, knot puzzles" },
+    { name: "Developer tools", detail: "a Mac app for localized App Store screenshots" },
   ],
   work: [
     {
@@ -133,11 +80,11 @@ export const RESUME_DATA = {
       end: "Present",
       roles: [
         {
-          title: "iOS and macOS app developer",
+          title: "Founder of a one-person app studio",
           start: "June 2025",
           end: "Present",
           description:
-            "Built and shipped 34 apps to the App Store alongside my Jotform role, with 58,000+ downloads in 152 countries. Own every step: product and interface design, Swift and SwiftUI, Metal rendering, on-device AI with Foundation Models, StoreKit 2 paywalls, localization, App Store optimization, screenshots and release. Wrote a shared analytics and cross-promotion package used by every app, and FrameKit, a Mac app for localized store screenshots.",
+            "Ship iOS and macOS apps through vibe coding, alongside my Jotform role until December 2026. I set the product and its scope, write the spec, direct AI coding agents, review the result and test it on device, then handle localization, App Store optimization, screenshots, pricing and release. 34 apps are live, with 66,000+ downloads in 154 countries.",
         },
       ],
     },
@@ -154,7 +101,7 @@ export const RESUME_DATA = {
           start: "January 2025",
           end: "December 2026",
           description:
-            "Worked on multiple products in Jotform’s ecosystem: new features, bug fixes and user experience improvements with React, Redux, SCSS, styled-components and in-house tooling. Last day December 11, 2026.",
+            "Worked on multiple products in Jotform’s ecosystem: new features, bug fixes and user experience improvements with React, Redux, SCSS, styled-components and in-house tooling.",
         },
         {
           title: "Junior Software Engineer",
@@ -212,18 +159,36 @@ export const RESUME_DATA = {
       ],
     },
   ],
+  github: [
+    { value: "317", label: "stars on my repositories" },
+    { value: "304", label: "followers" },
+    { value: "9,500+", label: "contributions in the last year" },
+  ],
+  githubNote: "Starstruck and Pull Shark achievements. Contributed to awesome-mac (120,000+ stars) and awesome-fsrs.",
   projects: [
     {
       title: "full-stack-twitter-clone",
-      description: "Full-stack Twitter clone with a Vue front end and a Node.js API",
+      description: "Full-stack Twitter clone with a Vue front end and a Node.js API, 108 stars",
       techStack: ["Vue", "Node.js", "MongoDB"],
       href: "https://github.com/cihat/full-stack-twitter-clone",
     },
     {
       title: "DataStructure",
-      description: "Data structures course notes and examples",
+      description: "Data structures course notes and examples, 65 stars",
       techStack: ["Java", "C++", "Python"],
       href: "https://github.com/cihat/DataStructure",
+    },
+    {
+      title: "twitter-clone",
+      description: "Twitter interface clone in Vue and SCSS, 51 stars",
+      techStack: ["Vue", "SCSS"],
+      href: "https://github.com/cihat/twitter-clone",
+    },
+    {
+      title: "dictionary",
+      description: "A web app that helps you learn English vocabulary, 39 stars",
+      techStack: ["TypeScript", "Next.js"],
+      href: "https://github.com/cihat/dictionary",
     },
     {
       title: "Texus",
@@ -233,29 +198,45 @@ export const RESUME_DATA = {
     },
     {
       title: "sync",
-      description: "CLI that pulls, pushes and synchronizes many local repositories at once",
+      description: "CLI that pulls, pushes and synchronizes many local repositories at once, 14 stars",
       techStack: ["JavaScript", "Node.js"],
       href: "https://github.com/cihat/sync",
     },
+  ],
+  writing: [
     {
-      title: "dictionary",
-      description: "A web app that helps you learn English vocabulary",
-      techStack: ["TypeScript", "Next.js"],
-      href: "https://github.com/cihat/dictionary",
+      title: "Essays",
+      detail: "About 40 posts on philosophy, Stoicism, productivity, vibe coding, system design and computer science basics",
+      href: "https://cihat.dev",
     },
     {
-      title: "Contribution Notes",
-      description: "Adds notes to your GitHub contribution chart",
-      techStack: ["Svelte", "TypeScript"],
-      href: "https://github.com/cihat/contribution-notes",
+      title: "Aphorisms",
+      detail: "32 short spoken reflections in Turkish, each recorded, denoised and transcribed by a pipeline I built",
+      href: "https://cihat.dev/aphorisms",
+    },
+    {
+      title: "Yazgı Sayfaları",
+      detail: "Long-form reading pages on fate, existentialism, alienation and meaning",
+      href: "https://cihat.dev/burden",
+    },
+    {
+      title: "Reading",
+      detail: "33 books, from Seneca, Epictetus and Marcus Aurelius to Dostoevsky, Saramago and Kafka",
+      href: "https://cihat.dev/reading",
+    },
+    {
+      title: "Bookmarks",
+      detail: "A curated public library of articles and tools",
+      href: "https://cihat.dev/bookmarks",
     },
   ],
   skills: {
-    "Apple platforms": ["Swift", "SwiftUI", "UIKit", "Metal", "SpriteKit", "AVFoundation", "Vision", "Foundation Models", "Speech", "StoreKit 2", "CloudKit", "WidgetKit", "App Intents"],
-    Web: ["TypeScript", "JavaScript", "React", "Next.js", "Vue", "Svelte", "Redux", "Tailwind CSS", "SCSS", "Highcharts"],
+    Frontend: ["TypeScript", "JavaScript", "React", "Next.js", "Vue", "Svelte", "Redux", "Tailwind CSS", "SCSS", "Highcharts", "Monaco Editor"],
     Backend: ["Node.js", "Express", "MongoDB", "GraphQL"],
     "Systems and tools": ["Rust", "Ratatui", "Docker", "Cloudflare Workers", "Git", "Vim"],
-    Shipping: ["App Store Connect", "App Store optimization", "Localization", "fastlane"],
+    "Vibe coding": ["Claude Code", "Cursor", "spec-first prompting", "agent review loops", "MVP scoping"],
+    "Apple, vibe coded": ["Swift", "SwiftUI", "Metal", "Foundation Models", "Speech", "Vision", "StoreKit 2", "CloudKit", "WidgetKit", "App Intents"],
+    Shipping: ["App Store Connect", "App Store optimization", "localization", "fastlane"],
   },
   education: [
     {

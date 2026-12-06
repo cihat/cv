@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRightIcon, MailIcon, MapPinIcon } from "lucide-react";
 import { CommandMenu } from "@/components/command-menu";
+import { JotformStatus } from "@/components/jotform-status";
 import { PrintButton } from "@/components/print-button";
 import { RESUME_DATA } from "@/data/resume-data";
 import { getDateDiff } from "@/lib/utils";
@@ -79,10 +80,7 @@ export default function Page() {
             </div>
             <div className="mt-6 flex items-center gap-3 print:hidden">
               <PrintButton />
-              <span className="inline-flex items-center gap-2 text-sm text-ink-2">
-                <span className="size-2 rounded-full bg-brand" />
-                {RESUME_DATA.status}
-              </span>
+              <JotformStatus lastDay={RESUME_DATA.jotformLastDay} />
             </div>
           </div>
           <Image
@@ -113,8 +111,8 @@ export default function Page() {
           <Row label="Achievements">
             <ul className="space-y-5 print:space-y-2">
               {RESUME_DATA.achievements.map((item) => (
-                <li key={item.title} className="avoid-break grid grid-cols-[16px_1fr] gap-3">
-                  <span className="mt-[9px] h-px w-3 bg-brand" />
+                <li key={item.title} className="avoid-break grid grid-cols-[72px_1fr] gap-4 print:grid-cols-[56px_1fr] print:gap-3">
+                  <span className="pt-[3px] font-mono text-xs leading-5 tabular-nums text-brand print:text-[9px] print:leading-4">{item.date}</span>
                   <div>
                     <p className="text-[15px] font-medium leading-6 text-ink print:text-[12px] print:leading-[17px]">{item.title}</p>
                     <p className="text-sm leading-6 text-ink-2 print:text-[11px] print:leading-4">{item.detail}</p>
@@ -124,38 +122,24 @@ export default function Page() {
             </ul>
           </Row>
 
-          <Row label="Apps">
+          <Row label="App studio">
             <p className="mb-6 max-w-[60ch] text-sm leading-6 text-ink-2 print:mb-3 print:text-[11px] print:leading-4">
-              {RESUME_DATA.appsIntro}{" "}
+              {RESUME_DATA.fieldsIntro}
+            </p>
+            <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 print:grid-cols-2 print:gap-y-2">
+              {RESUME_DATA.fields.map((field) => (
+                <div key={field.name} className="avoid-break">
+                  <dt className="text-[15px] font-medium leading-6 text-ink print:text-[11.5px] print:leading-4">{field.name}</dt>
+                  <dd className="text-sm leading-[22px] text-ink-2 print:text-[10.5px] print:leading-[14px]">{field.detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-6 text-sm leading-6 text-ink-2 print:mt-3 print:text-[11px]">
+              All apps at{" "}
               <a href="https://apps.cihat.dev" className="text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-brand">
                 apps.cihat.dev
               </a>
             </p>
-            <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 print:grid-cols-2 print:gap-y-3">
-              {RESUME_DATA.apps.map((app) => (
-                <li key={app.title} className="avoid-break">
-                  <a href={app.href} className="group grid grid-cols-[56px_1fr] gap-4 print:grid-cols-[36px_1fr] print:gap-3">
-                    <Image
-                      src={app.icon}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className="size-14 rounded-[13px] border border-hairline print:size-9 print:rounded-[8px]"
-                    />
-                    <div className="min-w-0">
-                      <p className="flex items-baseline gap-2 text-[15px] font-medium leading-6 text-ink print:text-[12px] print:leading-4">
-                        <span className="group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{app.title}</span>
-                        <span className="truncate font-mono text-xs font-normal text-ink-3 print:text-[9px]">{app.category}</span>
-                      </p>
-                      <p className="text-sm leading-[22px] text-ink-2 print:text-[10.5px] print:leading-[14px]">{app.description}</p>
-                      {app.note ? (
-                        <p className="mt-1 font-mono text-xs leading-5 text-brand print:text-[9px] print:leading-3">{app.note}</p>
-                      ) : null}
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </Row>
 
           <Row label="Experience">
@@ -198,6 +182,16 @@ export default function Page() {
           </Row>
 
           <Row label="Open source">
+            <dl className="mb-4 flex flex-wrap gap-x-8 gap-y-2 print:mb-2">
+              {RESUME_DATA.github.map((item) => (
+                <div key={item.label} className="flex items-baseline gap-2">
+                  <dt className="sr-only">{item.label}</dt>
+                  <dd className="font-serif text-2xl leading-none tabular-nums text-ink print:text-[16px]">{item.value}</dd>
+                  <dd className="text-[13px] text-ink-2 print:text-[10px]">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mb-6 text-sm leading-6 text-ink-2 print:mb-3 print:text-[10.5px] print:leading-4">{RESUME_DATA.githubNote}</p>
             <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 print:grid-cols-2 print:gap-y-2">
               {RESUME_DATA.projects.map((project) => (
                 <li key={project.title} className="avoid-break">
@@ -212,10 +206,23 @@ export default function Page() {
             </ul>
           </Row>
 
+          <Row label="Writing and philosophy">
+            <ul className="space-y-3 print:space-y-1">
+              {RESUME_DATA.writing.map((item) => (
+                <li key={item.title} className="avoid-break grid gap-1 sm:grid-cols-[120px_1fr] sm:gap-4 print:grid-cols-[100px_1fr]">
+                  <a href={item.href} className="text-[15px] font-medium leading-6 text-ink transition-colors hover:text-brand print:text-[11.5px] print:leading-4">
+                    {item.title}
+                  </a>
+                  <p className="text-sm leading-6 text-ink-2 print:text-[10.5px] print:leading-4">{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </Row>
+
           <Row label="Skills">
             <dl className="space-y-3 print:space-y-1">
               {Object.entries(RESUME_DATA.skills).map(([group, skills]) => (
-                <div key={group} className="grid gap-1 sm:grid-cols-[120px_1fr] sm:gap-4 print:grid-cols-[100px_1fr]">
+                <div key={group} className="grid gap-1 sm:grid-cols-[136px_1fr] sm:gap-4 print:grid-cols-[110px_1fr]">
                   <dt className="text-sm leading-6 text-ink-3 print:text-[10.5px] print:leading-4">{group}</dt>
                   <dd className="text-sm leading-6 text-ink print:text-[10.5px] print:leading-4">{skills.join(", ")}</dd>
                 </div>

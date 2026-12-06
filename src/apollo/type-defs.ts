@@ -30,6 +30,9 @@ export class Highlight {
 @ObjectType()
 export class Achievement {
   @Field(() => String)
+  date: string;
+
+  @Field(() => String)
   title: string;
 
   @Field(() => String)
@@ -88,18 +91,21 @@ export class Work {
 }
 
 @ObjectType()
-export class App {
+export class AppField {
+  @Field(() => String)
+  name: string;
+
+  @Field(() => String)
+  detail: string;
+}
+
+@ObjectType()
+export class Writing {
   @Field(() => String)
   title: string;
 
   @Field(() => String)
-  category: string;
-
-  @Field(() => String)
-  description: string;
-
-  @Field(() => String, { nullable: true })
-  note?: string;
+  detail: string;
 
   @Field(() => String)
   href: string;
@@ -147,9 +153,6 @@ export class Me {
   summary: string;
 
   @Field(() => String)
-  status: string;
-
-  @Field(() => String)
   avatarUrl: string;
 
   @Field(() => String)
@@ -167,8 +170,14 @@ export class Me {
   @Field(() => [Work])
   work: Work[];
 
-  @Field(() => [App])
-  apps: App[];
+  @Field(() => [AppField])
+  fields: AppField[];
+
+  @Field(() => [Highlight])
+  github: Highlight[];
+
+  @Field(() => [Writing])
+  writing: Writing[];
 
   @Field(() => [Project])
   projects: Project[];

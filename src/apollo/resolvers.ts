@@ -6,6 +6,7 @@ import { RESUME_DATA } from "../data/resume-data";
 export class MeResolver {
   @Query(() => Me)
   me(): Me {
-    return RESUME_DATA as any;
+    const skills = Object.entries(RESUME_DATA.skills).map(([group, skills]) => ({ group, skills }));
+    return { ...RESUME_DATA, skills } as unknown as Me;
   }
 }

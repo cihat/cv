@@ -14,11 +14,26 @@ export class Contact {
   @Field(() => String)
   email: string;
 
-  @Field(() => String)
-  tel: string;
-
   @Field(() => [Social])
   social: Social[];
+}
+
+@ObjectType()
+export class Highlight {
+  @Field(() => String)
+  value: string;
+
+  @Field(() => String)
+  label: string;
+}
+
+@ObjectType()
+export class Achievement {
+  @Field(() => String)
+  title: string;
+
+  @Field(() => String)
+  detail: string;
 }
 
 @ObjectType()
@@ -37,16 +52,7 @@ export class Education {
 }
 
 @ObjectType()
-export class Work {
-  @Field(() => String)
-  company: string;
-
-  @Field(() => String)
-  link: string;
-
-  @Field(() => [String])
-  badges: string[];
-
+export class Role {
   @Field(() => String)
   title: string;
 
@@ -61,9 +67,39 @@ export class Work {
 }
 
 @ObjectType()
-export class Link {
+export class Work {
   @Field(() => String)
-  label: string;
+  company: string;
+
+  @Field(() => String, { nullable: true })
+  link?: string;
+
+  @Field(() => String)
+  location: string;
+
+  @Field(() => String)
+  start: string;
+
+  @Field(() => String)
+  end: string;
+
+  @Field(() => [Role])
+  roles: Role[];
+}
+
+@ObjectType()
+export class App {
+  @Field(() => String)
+  title: string;
+
+  @Field(() => String)
+  category: string;
+
+  @Field(() => String)
+  description: string;
+
+  @Field(() => String, { nullable: true })
+  note?: string;
 
   @Field(() => String)
   href: string;
@@ -80,8 +116,17 @@ export class Project {
   @Field(() => String)
   description: string;
 
-  @Field(() => Link, { nullable: true })
-  link?: Link;
+  @Field(() => String)
+  href: string;
+}
+
+@ObjectType()
+export class SkillGroup {
+  @Field(() => String)
+  group: string;
+
+  @Field(() => [String])
+  skills: string[];
 }
 
 @ObjectType()
@@ -90,19 +135,19 @@ export class Me {
   name: string;
 
   @Field(() => String)
-  initials: string;
+  headline: string;
 
   @Field(() => String)
   location: string;
-
-  @Field(() => String)
-  locationLink: string;
 
   @Field(() => String)
   about: string;
 
   @Field(() => String)
   summary: string;
+
+  @Field(() => String)
+  status: string;
 
   @Field(() => String)
   avatarUrl: string;
@@ -113,15 +158,24 @@ export class Me {
   @Field(() => Contact)
   contact: Contact;
 
-  @Field(() => [Education])
-  education: Education[];
+  @Field(() => [Highlight])
+  highlights: Highlight[];
+
+  @Field(() => [Achievement])
+  achievements: Achievement[];
 
   @Field(() => [Work])
   work: Work[];
 
-  @Field(() => [String])
-  skills: string[];
+  @Field(() => [App])
+  apps: App[];
 
   @Field(() => [Project])
   projects: Project[];
+
+  @Field(() => [SkillGroup])
+  skills: SkillGroup[];
+
+  @Field(() => [Education])
+  education: Education[];
 }

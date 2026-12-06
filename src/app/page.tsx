@@ -170,8 +170,15 @@ export default function Page() {
                     {work.roles.map((role) => (
                       <li key={role.title + role.start} className="avoid-break relative">
                         <span className="absolute -left-[28px] top-[8px] size-[8px] rounded-full border-2 border-paper bg-ink-3 print:-left-[19px] print:top-[4px] print:size-[6px]" />
-                        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                          <p className="text-[15px] font-semibold leading-6 text-ink print:text-[11px] print:leading-4">{role.title}</p>
+                        <div className="flex flex-wrap items-center justify-between gap-x-4">
+                          <p className="flex items-center gap-2 text-[15px] font-semibold leading-6 text-ink print:gap-1.5 print:text-[11px] print:leading-4">
+                            {"product" in role ? (
+                              <a href={role.product.href} aria-label={role.product.name} className="shrink-0">
+                                <Image src={role.product.logo} alt="" width={24} height={24} loading="eager" className="size-6 rounded-md print:size-4" />
+                              </a>
+                            ) : null}
+                            {role.title}
+                          </p>
                           <p className="font-mono text-xs tabular-nums text-ink-3 print:text-[8.5px]">
                             {role.start} – {role.end}
                           </p>
@@ -184,6 +191,29 @@ export default function Page() {
                             </li>
                           ))}
                         </ul>
+                        {"gallery" in role ? (
+                          <div className="relative mt-12 print:hidden">
+                            <Image
+                              src="/jotform-apps/podo.webp"
+                              alt="Podo, the Jotform mascot"
+                              width={150}
+                              height={102}
+                              className="pointer-events-none absolute -top-[46px] right-3 z-10 w-[110px] drop-shadow-sm md:-top-[58px] md:w-[136px]"
+                            />
+                            <div className="grid grid-cols-[1.6fr_1fr] gap-3">
+                              {role.gallery.map((image) => (
+                                <Image
+                                  key={image.src}
+                                  src={image.src}
+                                  alt={image.alt}
+                                  width={image.width}
+                                  height={image.height}
+                                  className="h-full w-full rounded-xl border border-hairline bg-white object-cover"
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
                         {work.company === "Independent" ? (
                           <ul className="mt-3 flex flex-wrap gap-2 print:mt-1.5 print:gap-1">
                             {RESUME_DATA.fields.map((field) => (

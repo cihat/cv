@@ -29,7 +29,7 @@ export const RESUME_DATA = {
   headline: "Software Engineer · Frontend and product",
   location: "Istanbul, Turkey",
   summary:
-    "Frontend engineer with 4.5 years at Jotform, the last two on the Jotform Apps product team, including its AI Creation Flow. I also build and ship iOS apps with AI coding agents: 66,000+ downloads in 154 countries.",
+    "Frontend engineer with 4.5 years at Jotform, the last two on Jotform Apps: the AI Creation Flow, the app builder, data, publishing and push notifications. I also build and ship iOS apps with AI coding agents: 66,000+ downloads in 154 countries.",
   jotformLastDay: "2026-12-11",
   updated: "December 2026",
   avatarUrl: "https://cv.cihat.dev/avatar.jpg",
@@ -59,14 +59,22 @@ export const RESUME_DATA = {
       end: "December 2026",
       roles: [
         {
-          title: "Software Engineer · Product, Jotform Apps",
+          title: "Software Engineer · Jotform Apps",
           start: "January 2025",
           end: "December 2026",
+          product: {
+            name: "Jotform Apps",
+            logo: "/jotform-apps/logo.svg",
+            href: "https://www.jotform.com/products/apps/",
+          },
           points: [
-            "Worked on the **AI Creation Flow**, which turns a prompt into a working Jotform App",
-            "Shipped **new features** and fixed production bugs across the Jotform Apps builder",
-            "Owned work on the **Jotform Apps data side**: how app data is stored, shown and used",
-            "React, Redux, SCSS, styled-components and Jotform’s in-house tooling",
+            "Built the **AI Creation Flow** interface: animations, layouts built to the design spec, responsive on mobile and desktop",
+            "Worked across the app **builder, data, publish and push notification** features",
+            "Took on **frontend and backend** work: new features and production bug fixes",
+          ],
+          gallery: [
+            { src: "/jotform-apps/ai-app-generator.webp", width: 960, height: 504, alt: "Jotform AI App Generator: build apps with AI in seconds" },
+            { src: "/jotform-apps/responsive-app.webp", width: 720, height: 594, alt: "A Jotform app running on desktop" },
           ],
         },
         {

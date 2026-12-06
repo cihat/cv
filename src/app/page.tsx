@@ -38,7 +38,7 @@ const structuredData = {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-hairline pt-8 md:grid-cols-[136px_1fr] md:gap-8 print:grid-cols-[96px_1fr] print:gap-5 print:pt-4">
+    <section className={`${label === "Experience" ? "" : "avoid-break "}grid gap-4 border-t border-hairline pt-8 md:grid-cols-[136px_1fr] md:gap-8 print:grid-cols-[96px_1fr] print:gap-5 print:pt-4`}>
       <h2 className="text-sm font-semibold leading-6 text-ink print:text-[11px] print:leading-4">{label}</h2>
       <div className="min-w-0">{children}</div>
     </section>
@@ -75,10 +75,10 @@ type Shot = { src: string; width: number; height: number; alt: string; url?: str
 function Gallery({ gallery }: { gallery: { kind: string; mascot?: boolean; images: readonly Shot[] } }) {
   if (gallery.kind === "phones") {
     return (
-      <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 print:hidden">
+      <ul className="avoid-break mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 print:mt-3 print:max-w-[78%] print:grid-cols-6 print:gap-2">
         {gallery.images.map((image) => (
           <li key={image.src} className="overflow-hidden rounded-[14px] border border-hairline bg-sheet shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" />
+            <Image loading="eager" src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" />
           </li>
         ))}
       </ul>
@@ -87,7 +87,7 @@ function Gallery({ gallery }: { gallery: { kind: string; mascot?: boolean; image
 
   if (gallery.kind === "browser") {
     return (
-      <ul className={`mt-4 grid gap-3 print:hidden ${gallery.images.length > 1 ? "sm:grid-cols-2" : "sm:max-w-[60%]"}`}>
+      <ul className={`avoid-break mt-4 grid gap-3 print:mt-3 ${gallery.images.length > 1 ? "sm:grid-cols-2 print:max-w-[78%]" : "sm:max-w-[60%] print:max-w-[40%]"}`}>
         {gallery.images.map((image) => (
           <li key={image.src} className="overflow-hidden rounded-xl border border-hairline bg-sheet shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
             <div className="flex items-center gap-1.5 border-b border-hairline px-3 py-2">
@@ -96,7 +96,7 @@ function Gallery({ gallery }: { gallery: { kind: string; mascot?: boolean; image
               <span className="size-2 rounded-full bg-[#61c554]" />
               <span className="ml-2 truncate font-mono text-[11px] text-ink-3">{image.url}</span>
             </div>
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className="aspect-[16/10] h-auto w-full bg-white object-cover object-top" />
+            <Image loading="eager" src={image.src} alt={image.alt} width={image.width} height={image.height} className="aspect-[16/10] h-auto w-full bg-white object-cover object-top" />
           </li>
         ))}
       </ul>
@@ -104,9 +104,10 @@ function Gallery({ gallery }: { gallery: { kind: string; mascot?: boolean; image
   }
 
   return (
-    <div className={`relative print:hidden ${gallery.mascot ? "mt-12" : "mt-4"}`}>
+    <div className={`avoid-break relative ${gallery.mascot ? "mt-12" : "mt-4"}`}>
       {gallery.mascot ? (
         <Image
+          loading="eager"
           src="/jotform-apps/podo.webp"
           alt="Podo, the Jotform mascot"
           width={150}
@@ -114,10 +115,11 @@ function Gallery({ gallery }: { gallery: { kind: string; mascot?: boolean; image
           className="pointer-events-none absolute -top-[46px] right-3 z-10 w-[110px] drop-shadow-sm md:-top-[58px] md:w-[136px]"
         />
       ) : null}
-      <div className="grid grid-cols-[1.6fr_1fr] gap-3">
+      <div className="grid grid-cols-[1.6fr_1fr] gap-3 print:max-w-[78%]">
         {gallery.images.map((image) => (
           <Image
             key={image.src}
+            loading="eager"
             src={image.src}
             alt={image.alt}
             width={image.width}
@@ -197,7 +199,7 @@ export default function Page() {
             <ol className="space-y-9 print:space-y-3">
               {RESUME_DATA.work.map((work) => (
                 <li key={work.company + work.start}>
-                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <div className="keep-next flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                     <h3 className="flex items-center gap-3 text-lg font-semibold leading-6 text-ink print:gap-2 print:text-[12.5px] print:leading-4">
                       {work.logo ? (
                         <Image
@@ -287,7 +289,7 @@ export default function Page() {
                 </div>
               ))}
             </dl>
-            <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-3 print:grid-cols-3 print:gap-y-1">
+            <ul className="avoid-break grid gap-x-6 gap-y-2 sm:grid-cols-3 print:grid-cols-3 print:gap-y-1">
               {RESUME_DATA.projects.map((project) => (
                 <li key={project.title}>
                   <a href={project.href} className="group inline-flex items-center gap-1 text-sm font-semibold leading-6 text-ink print:text-[10.5px] print:leading-4">

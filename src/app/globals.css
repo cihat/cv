@@ -197,4 +197,7 @@
   .avoid-break {
     break-inside: avoid;
   }
+  .keep-next {
+    break-after: avoid;
+  }
 }
